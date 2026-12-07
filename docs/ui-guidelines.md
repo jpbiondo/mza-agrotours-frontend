@@ -92,6 +92,7 @@ Todo diálogo centrado se arma en tres zonas, y sólo el cuerpo scrollea. Es lo 
 | "Cargar más" | Spinner en línea al pie de la lista | — |
 | Un guard decide sesión o permiso | Nada, el área queda vacía. *Ya lo hace `GuardRol` en ~30 rutas: dura un frame y un cartel se leería como demora* | `GuardRol` ✅, `GuardSesion` ✅ para las pantallas de visitante |
 | Envío de formulario o acción | Spinner en el botón | `Button loading` ✅, `ActionBtn loading` ✅ |
+| Un dato suelto dentro de una frase (p. ej. el porcentaje de comisión en los términos) | Mientras carga, un esqueleto en línea del ancho del dato. Si falla, un texto alternativo que deje la frase completa, sin pantalla de error ni "Reintentar": es preferible no dar el dato a dar uno viejo o inventado | `Skeleton inline` ✅; ejemplo: `components/legal/ComisionSistema.tsx` |
 
 ## Estados vacíos — `EmptyState` ✅
 
@@ -159,7 +160,7 @@ Las preguntas abiertas del primer borrador quedaron resueltas así (2026-10-19):
 6. **`sm` con texto de 14 px**: vuelve a `sm`.
 7. **`ghost`**: se elimina.
 8. **Edición en línea**: cuenta como cambios sin guardar.
-9. **Después del login**: se vuelve a la pantalla de origen.
+9. **Después del login**: se vuelve a la pantalla de origen. Si el login trae `volver` (un guard o una acción que exige sesión, como reservar), se navega directo, sin la `ResultScreen` de bienvenida: el usuario estaba a mitad de algo y lo retoma. Sin `volver`, la bienvenida queda.
 10. **Reautenticación**: sólo en parámetros, implementada de verdad con Firebase.
 11. **Toast de error**: también se cierra solo, a los 7 s.
 
@@ -283,6 +284,7 @@ Cada patrón tiene un único punto de entrada. Las pantallas existentes **todav�
 
 **`Skeleton`** · `components/ui/Skeleton.tsx` (modificado)
 - Sin `layout`, el bloque de siempre (`className`).
+- `inline`: un `<span>` en línea, para un dato dentro de una frase (un `<div>` dentro de un `<p>` rompe la hidratación).
 - `layout="list"` (`rows`), `"table"` (`rows`, `cols`), `"cards"` (`count`) y `"detail"`. También como `SkeletonLayout`.
 
 **`clasificarError(e): Falla | null`** · `lib/errores.ts` (nuevo)
