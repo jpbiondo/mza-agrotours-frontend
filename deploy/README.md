@@ -166,7 +166,6 @@ En **Settings → Environments** del repo del front, creá el environment `produ
 | Variable | `NEXT_PUBLIC_API_URL` | `https://api.agrotours.com.ar` (sin `/` final) |
 | Variable | `NEXT_PUBLIC_FIREBASE_VAPID_KEY` | la VAPID key de Firebase Cloud Messaging |
 | Variable | `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY` | la key de Maps Embed, restringida por referrer al dominio del front |
-| Variable | `NEXT_PUBLIC_MERCADOPAGO_PUBLIC_KEY` | la public key de **producción** de Mercado Pago |
 
 Las demás `NEXT_PUBLIC_FIREBASE_*` ya están como variables del repo (las usa el job de CI). Si producción usa otro proyecto de Firebase, cargalas también en el environment: una variable del environment pisa a la del repo con el mismo nombre.
 
