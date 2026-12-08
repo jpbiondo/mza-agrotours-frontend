@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/readme-logo.svg" width="420" alt="Mendoza AgroTours — Front">
+</p>
+
 # Mendoza AgroTours — Frontend
 
 Plataforma de agroturismo de Mendoza. Conecta a visitantes que quieren conocer fincas, bodegas y establecimientos productivos con los productores que los abren al público.
