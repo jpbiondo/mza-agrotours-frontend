@@ -7,3 +7,6 @@
 *.ico binary
 *.woff binary
 *.woff2 binary
+
+# Se copian tal cual a la EC2 (Linux): siempre LF, aunque se clone en Windows
+deploy/** text eol=lf

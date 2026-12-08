@@ -17,7 +17,7 @@ const primero = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] :
  * reserva. No se muestra nada: se pasa al detalle, que es donde el visitante va
  * a buscar su reserva después, y el aviso de ahí se basa en el estado real.
  *
- * TODO backend: `MP_BACK_URL` tiene que apuntar a `{front}/mercadopago/pago`.
+ * El backend la toma de `MP_CHECKOUT_BACK_URL` (`mercadopago.checkout.back-url`).
  */
 export default async function RetornoPagoPage({
   searchParams,

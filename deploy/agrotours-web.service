@@ -1,0 +1,39 @@
+# Instalado en /etc/systemd/system/agrotours-web.service
+[Unit]
+Description=Mendoza AgroTours - frontend (Next.js standalone)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=agrotours-web
+Group=agrotours-web
+# systemd resuelve el symlink al arrancar: el deploy lo cambia y reinicia.
+WorkingDirectory=/opt/agrotours-web/current
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=3
+
+Environment=NODE_ENV=production
+Environment=PORT=3000
+# Solo localhost: desde afuera se llega por nginx.
+Environment=HOSTNAME=127.0.0.1
+# La instancia tiene 1 GB; se deja lugar para nginx y el sistema.
+Environment=NODE_OPTIONS=--max-old-space-size=512
+# Opcional, para variables de servidor que se agreguen más adelante.
+# Las NEXT_PUBLIC_* NO van acá: se fijan en el build (ver README).
+EnvironmentFile=-/etc/agrotours-web/agrotours-web.env
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+# Next escribe la caché de imágenes optimizadas en .next/cache del release.
+ReadWritePaths=/opt/agrotours-web/releases
+
+[Install]
+WantedBy=multi-user.target
