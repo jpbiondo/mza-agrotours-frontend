@@ -1,0 +1,25 @@
+<svg width="420" height="160" viewBox="0 0 420 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mendoza AgroTours — Front">
+  <!-- Logo del README. Es el dibujo de public/logo-pano.svg con el wordmark del
+       SiteHeader, sobre una tarjeta blanca para que se lea en el modo oscuro de
+       GitHub. GitHub no carga fuentes web en un <img>, por eso las fuentes caen
+       en Georgia / system-ui si Bitter o IBM Plex Sans no están instaladas. -->
+  <rect x="2" y="2" width="416" height="156" rx="24" fill="#FFFFFF" stroke="#E9E3D6" stroke-width="2"/>
+
+  <!-- logo-pano.svg (96×64) escalado ×1.25 -->
+  <g transform="translate(36 22) scale(1.25)">
+    <circle cx="46" cy="18" r="8.5" fill="#C77F2A"/>
+    <path d="M2 42 L20 24 L38 42 Z" fill="#7FA876"/>
+    <path d="M58 6 L88 42 H28 Z" fill="#154212"/>
+    <path d="M10 47 Q48 42.5 86 47" stroke="#805533" stroke-width="3" stroke-linecap="round"/>
+    <path d="M5 53 Q48 48 91 53" stroke="#805533" stroke-width="3" stroke-linecap="round"/>
+    <path d="M2 59.5 Q48 54 94 59.5" stroke="#805533" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Etiqueta del repo, bajo las montañas -->
+  <rect x="61" y="114" width="70" height="24" rx="12" fill="#154212"/>
+  <text x="97" y="130.5" text-anchor="middle" fill="#FFFFFF" font-family="'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" letter-spacing="2.4">FRONT</text>
+
+  <!-- Wordmark -->
+  <text x="180" y="84" fill="#154212" font-family="Bitter, Georgia, 'Times New Roman', serif" font-size="44" font-weight="700">Mendoza</text>
+  <text x="182" y="110" fill="#805533" font-family="'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" letter-spacing="1.7">AGROTOURS</text>
+</svg>
